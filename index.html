@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>sinofcreed — Mustakim Uddin</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #050706;
+      color: #f1f5f2;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Background glow */
+    body::before {
+      content: "";
+      position: fixed;
+      width: 600px;
+      height: 600px;
+      background: #19ff75;
+      opacity: 0.06;
+      filter: blur(150px);
+      border-radius: 50%;
+      top: -250px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* NAVBAR */
+    nav {
+      width: 100%;
+      padding: 25px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 100;
+      backdrop-filter: blur(15px);
+      background: rgba(5, 7, 6, 0.65);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -1px;
+    }
+
+    .logo span {
+      color: #19ff75;
+    }
+
+    .nav-btn {
+      color: #fff;
+      text-decoration: none;
+      font-size: 14px;
+      padding: 10px 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50px;
+      transition: 0.3s;
+    }
+
+    .nav-btn:hover {
+      border-color: #19ff75;
+      color: #19ff75;
+      transform: translateY(-2px);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 120px 7% 80px;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      animation: fadeUp 1s ease forwards;
+    }
+
+    .small-title {
+      color: #19ff75;
+      font-size: 13px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 105px);
+      line-height: 0.95;
+      letter-spacing: -5px;
+      font-weight: 900;
+      margin-bottom: 28px;
+    }
+
+    h1 span {
+      color: #19ff75;
+    }
+
+    .hero p {
+      color: #9da6a0;
+      max-width: 650px;
+      margin: auto;
+      line-height: 1.7;
+      font-size: 16px;
+    }
+
+    .scroll {
+      margin-top: 55px;
+      color: #737c76;
+      font-size: 12px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* SECTIONS */
+    section {
+      width: 86%;
+      max-width: 1100px;
+      margin: auto;
+      padding: 100px 0;
+    }
+
+    .section-label {
+      color: #19ff75;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+    }
+
+    .section-title {
+      font-size: clamp(35px, 6vw, 65px);
+      letter-spacing: -3px;
+      margin-bottom: 35px;
+    }
+
+    /* ABOUT */
+    .about-box {
+      padding: 40px;
+      border-radius: 25px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 20px 80px rgba(0,0,0,0.25);
+      transition: 0.4s;
+    }
+
+    .about-box:hover {
+      transform: translateY(-5px);
+      border-color: rgba(25,255,117,0.25);
+    }
+
+    .about-box p {
+      color: #b7beb9;
+      line-height: 1.9;
+      font-size: 17px;
+    }
+
+    .highlight {
+      color: #19ff75;
+      font-weight: 700;
+    }
+
+    /* CREATOR */
+    .creator-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      margin-top: 30px;
+    }
+
+    .creator-card {
+      padding: 30px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: 0.35s;
+    }
+
+    .creator-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(25,255,117,0.3);
+    }
+
+    .creator-card h3 {
+      margin-bottom: 10px;
+    }
+
+    .creator-card p {
+      color: #818a84;
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    /* SOCIALS */
+    .socials {
+      display: grid;
+      gap: 14px;
+      max-width: 700px;
+    }
+
+    .social {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 22px 25px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.035);
+      border: 1px solid rgba(255,255,255,0.07);
+      text-decoration: none;
+      color: white;
+      transition: 0.3s;
+    }
+
+    .social:hover {
+      transform: translateX(7px);
+      border-color: #19ff75;
+    }
+
+    .social-name {
+      font-weight: 700;
+    }
+
+    .social-handle {
+      color: #19ff75;
+      font-size: 14px;
+    }
+
+    /* CONTACT */
+    .contact {
+      text-align: center;
+      padding-bottom: 120px;
+    }
+
+    .email {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 17px 28px;
+      border-radius: 50px;
+      background: #19ff75;
+      color: #031108;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    .email:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 35px rgba(25,255,117,0.25);
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 30px 7%;
+      display: flex;
+      justify-content: space-between;
+      color: #626a65;
+      font-size: 12px;
+    }
+
+    footer strong {
+      color: #19ff75;
+    }
+
+    /* ANIMATION */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* MOBILE */
+    @media (max-width: 700px) {
+
+      nav {
+        padding: 20px 5%;
+      }
+
+      .hero {
+        padding-left: 5%;
+        padding-right: 5%;
+      }
+
+      h1 {
+        letter-spacing: -3px;
+      }
+
+      section {
+        width: 90%;
+        padding: 75px 0;
+      }
+
+      .about-box {
+        padding: 25px;
+      }
+
+      .about-box p {
+        font-size: 15px;
+      }
+
+      .creator-grid {
+        grid-template-columns: 1fr;
+      }
+
+      footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <div class="logo">sinof<span>creed</span></div>
+
+    <a href="#about" class="nav-btn">About Me</a>
+  </nav>
+
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="hero-content">
+
+      <div class="small-title">Personal Introduction</div>
+
+      <h1>
+        Mustakim<br>
+        <span>Uddin</span>
+      </h1>
+
+      <p>
+        Welcome to my personal introduction I made this caz I am cool enough to,
+        this place will tell ya about me a bit
+      </p>
+
+      <div class="scroll">
+        ↓ Scroll to explore
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- ABOUT ME -->
+  <section id="about">
+
+    <div class="section-label">01 — About Me</div>
+
+    <h2 class="section-title">A little about me.</h2>
+
+    <div class="about-box">
+
+      <p>
+        I am Muhammad Mustakim Uddin (born in 12th January 2012) im a
+        <span class="highlight">MALE</span> (don call me fem fem) I'm muslim,
+        and yeah, that's it ig. (I would love to be a model when I grow up hehe)
+        <br><br>
+        AND, I also do Content Creation, aswell as I'm a Digital Creator.
+        Im an Editor too, beside that I'm also an Artist. I'm fr goated,
+        i just like to try stuff out yk. My creative ahh.
+        <span class="highlight">(I'm a Narcissist Mogger)</span>
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CREATIVE SIDE -->
+  <section>
+
+    <div class="section-label">02 — What I Do</div>
+
+    <h2 class="section-title">I make stuff.</h2>
+
+    <div class="creator-grid">
+
+      <div class="creator-card">
+        <h3>Content Creator</h3>
+        <p>
+          Creating content, experimenting with ideas and doing my thing online.
+        </p>
+      </div>
+
+      <div class="creator-card">
+        <h3>Digital Creator</h3>
+        <p>
+          Digital creativity, projects and random ideas that I feel like trying.
+        </p>
+      </div>
+
+      <div class="creator-card">
+        <h3>Editor & Artist</h3>
+        <p>
+          Editing, designing and creating visual stuff because my creative ahh
+          doesn't stop.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- SOCIALS -->
+  <section>
+
+    <div class="section-label">03 — My Socials</div>
+
+    <h2 class="section-title">Find me online.</h2>
+
+    <div class="socials">
+
+      <a
+        class="social"
+        href="https://instagram.com/sinofcreed"
+        target="_blank"
+      >
+        <span class="social-name">Instagram</span>
+        <span class="social-handle">@sinofcreed ↗</span>
+      </a>
+
+      <a
+        class="social"
+        href="https://discord.com/users/sinofcreed"
+        target="_blank"
+      >
+        <span class="social-name">Discord</span>
+        <span class="social-handle">sinofcreed ↗</span>
+      </a>
+
+    </div>
+
+  </section>
+
+
+  <!-- BUSINESS -->
+  <section class="contact">
+
+    <div class="section-label">04 — Business</div>
+
+    <h2 class="section-title">Let's work.</h2>
+
+    <p style="color:#858e88; line-height:1.7;">
+      For business inquiries, collaborations or anything creative,
+      you can reach me through email.
+    </p>
+
+    <a
+      class="email"
+      href="mailto:sinofcreedorg@gmail.com"
+    >
+      sinofcreedorg@gmail.com
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <div>
+      © 2026 <strong>sinofcreed</strong>
+    </div>
+
+    <div>
+      Mustakim Uddin
+    </div>
+
+  </footer>
+
+</body>
+</html>
